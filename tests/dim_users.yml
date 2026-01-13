@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: dim_users
+    description: "Unique list of users derived from ratings and tags."
+    columns:
+      - name: user_id
+        description: "Unique user identifier."
+        tests:
+          - not_null
+          - unique

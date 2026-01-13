@@ -1,0 +1,30 @@
+name: "movielens_mastery"
+version: "1.0.0"
+config-version: 2
+
+profile: "movielens_mastery"
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  movielens_mastery:
+    staging:
+      +materialized: view
+
+    dimensions:
+      +materialized: table
+
+    facts:
+      +materialized: table
+
+    marts:
+      +materialized: table

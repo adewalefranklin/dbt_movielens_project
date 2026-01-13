@@ -1,0 +1,20 @@
+version: 2
+
+version: 2
+
+sources:
+  - name: movielens_raw
+    description: >
+      Raw MovieLens datasets ingested directly from source files.
+      This schema represents immutable, append-only raw data.
+    database: MOVIELENS
+    schema: RAW
+    tables:
+      - name: movie_raw
+      - name: ratings_raw
+        description: User ratings for movies
+      - name: genome_scores_raw
+      - name: genome_tags_raw
+      - name: links_raw
+      - name: tags_raw
+        description: User-generated movie tags
