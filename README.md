@@ -5,15 +5,16 @@
 
 This repository contains a complete **dbt analytics engineering project** built on top of the **MovieLens dataset**, using **Snowflake** as the data warehouse.
 
-The project demonstrates end-to-end data modeling best practices, including:
-- Source freshness & staging models
+The project demonstrates end-to-end data modeling and analytics engineering best practices, including:
+
+- Source modeling and staging
 - Dimensional modeling (facts & dimensions)
 - Incremental models
 - Snapshots (SCD Type 2)
 - Seeds
-- Macros (UDF-style logic)
+- Macros (UDF-style reusable logic)
 - Tests and documentation
-- dbt lineage & dependency graph
+- dbt lineage and dependency graph
 
 ---
 
@@ -52,73 +53,71 @@ RAW (Snowflake)
 
 ## 🧩 Key Features Implemented
 
-### ✅ Staging Layer
+### Staging Layer
 - Cleaned and typed raw MovieLens source tables
 - Standardized column naming and casting
 - Materialized as **views**
 
-### ✅ Dimensions & Facts
+### Dimensions & Facts
 - Star-schema friendly dimensions and fact tables
 - Surrogate keys generated via hashing
 - Materialized as **tables**
 
-### ✅ Incremental Models
+### Incremental Models
 - Incremental fact model using `merge`
-- Efficient processing of only new/changed records
-- Demonstrates production-ready incremental loading patterns
+- Efficient processing of only new or changed records
+- Production-ready incremental loading pattern
 
-### ✅ Snapshots (SCD Type 2)
-- Implemented dbt snapshots for tag history
-- Tracks historical changes with:
+### Snapshots (SCD Type 2)
+- dbt snapshots implemented for tag history
+- Tracks historical changes using:
   - `dbt_valid_from`
   - `dbt_valid_to`
-- Includes macro-based logic to identify **CURRENT vs HISTORICAL** records
+- Macro-based logic to classify records as **CURRENT** or **HISTORICAL**
 
-### ✅ Seeds
+### Seeds
 - Static CSV datasets loaded via `dbt seed`
 - Used for reference and lookup logic
 
-### ✅ Macros
+### Macros
 - Reusable macros for:
   - Surrogate key generation
-  - SCD status classification
+  - SCD record status classification
 
-### ✅ Tests
-- Schema tests:
+### Tests
+- Schema tests including:
   - `not_null`
   - `unique`
   - `relationships`
 - Ensures data quality and referential integrity
 
-### ✅ Documentation
+### Documentation
 - Auto-generated dbt documentation
 - Full model lineage and dependency graph
-- Served locally via `dbt docs serve`
+- Served locally via dbt docs
+
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **dbt Core**
-- **Snowflake**
-- **SQL**
-- **Git & GitHub**
-- **Python (dbt runtime)**
+- dbt Core
+- Snowflake
+- SQL
+- Git & GitHub
+- Python (dbt runtime)
 
 ---
 
 ## 🚀 Getting Started
 
-### 1️⃣ Install dependencies
+Run the following commands in order:
+
 ```bash
 dbt deps
-### 2️⃣ Run models
 dbt run
-### 3️⃣ Run tests
 dbt test
-### 4️⃣ Run snapshots
 dbt snapshot
-### 5️⃣ Generate documentation
 dbt docs generate
 dbt docs serve
 
