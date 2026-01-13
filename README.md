@@ -139,9 +139,3 @@ Warehouse credentials are managed locally
 
 dbt artifacts (target/, dbt_packages/) are ignored via .gitignore
 
-📌 Status
-
-✔ Completed
-✔ Fully tested
-✔ Production-style dbt project
-✔ Portfolio-ready
